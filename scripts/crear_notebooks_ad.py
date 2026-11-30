@@ -346,7 +346,7 @@ ax2.set_ylabel("% días fuertes"); ax2.spines["right"].set_visible(True)
 ax.set_title("Pasteles enteros por día y días fuertes, 2022 a 2026"); ax.set_ylabel("pasteles por día")
 ax.legend(handles=ax.get_legend_handles_labels()[0] + ax2.get_legend_handles_labels()[0], loc="upper left", fontsize=8)
 plt.tight_layout(); plt.show()"""),
-    md("Los picos más altos caen en diciembre (2022 y 2023 sobre todo). Fuera de diciembre, el promedio mensual se mueve entre 0.5 y 1.3 pasteles por día desde 2022: el negocio llegó a lo que una persona puede hornear y ya no crece mucho. Como la serie tiene orden en el tiempo, en el Avance 2 la partición de entrenamiento y prueba se hace por fecha y no al azar."),
+    md("Los picos más altos caen en diciembre (2022 y 2023 sobre todo). Fuera de diciembre, el promedio mensual se mueve entre 0.3 y 1.4 pasteles por día desde 2022, la mayoría de los meses entre 0.5 y 1.2: el negocio llegó a lo que una persona puede hornear y ya no crece mucho. Como la serie tiene orden en el tiempo, en el Avance 2 la partición de entrenamiento y prueba se hace por fecha y no al azar."),
 
     md("## 8. Matriz de correlación"),
     code("""corr = dias[NUMERICAS + ["quincena", "dia_fuerte", "enteros"]].corr(method="spearman")
@@ -385,7 +385,7 @@ plt.tight_layout(); plt.show()"""),
 | Caso | Cuántos | Tratamiento | Razón |
 |---|---|---|---|
 | `enteros_hace_7` nulo (la semana anterior estuvo cerrada, sobre todo en sus vacaciones de Semana Santa y de agosto) | 82 días, 5.7% | Imputar con la mediana del entrenamiento, dentro del pipeline, y agregar una columna indicadora "semana anterior cerrada" | Borrar esos días quitaría justo los regresos de vacaciones. La mediana no se deja jalar por las semanas muy altas (la media sí); el indicador le avisa al modelo que ese valor fue imputado y no observado |
-| Atípicos en las variables de apartados (días con muchos pedidos adelantados) | entre 1.3% y 9.8% de los días según la variable | Conservar | Son reales y son información: en `apartados_enteros`, `apartados_pedidos` y `apartados_monto` entre 96% y 100% de los días atípicos fueron días fuertes, alrededor de 70% en fin de semana. Son justo los que el modelo tiene que reconocer |
+| Atípicos en las variables de apartados (días con muchos pedidos adelantados) | entre 1.3% y 9.8% de los días según la variable | Conservar | Son información: en `apartados_enteros`, `apartados_pedidos` y `apartados_monto` entre 96% y 100% de los días atípicos fueron días fuertes, alrededor de 70% en fin de semana. Son justo los que el modelo tiene que reconocer |
 | Atípicos en `enteros_hace_7` y `media_enteros_28` | 9.9% y 2% | Conservar | Semanas buenas de verdad; no hay error de captura detrás |
 | Escalas distintas (pesos contra conteos) | todas | Estandarizar con `StandardScaler` | KNN y SVM usan distancias; sin escalar, `apartados_monto` dominaría solo por estar en pesos |
 | Categóricas (`dia_semana`, `mes`, `tipo_fecha`) | 3 variables | One-Hot | No tienen orden numérico |
@@ -520,14 +520,14 @@ comparativa = pd.DataFrame(filas).set_index("Modelo")"""),
     md("## 14. Tabla comparativa preliminar"),
     code("""comparativa.round(3).style.format("{:.3f}", na_rep="—").background_gradient(
     subset=["Accuracy", "Precision", "Recall", "F1", "F2"], cmap="YlOrBr")"""),
-    md("Las columnas de CV son el promedio de los 5 bloques de validación dentro del entrenamiento (para la regla, que no se entrena, es su resultado en todo el periodo de entrenamiento). Las de la derecha son el año de prueba, que ningún modelo vio."),
+    md("Las columnas de CV son el promedio de los 5 bloques de validación dentro del entrenamiento (para la regla, que no se entrena, es su resultado en todo el periodo de entrenamiento). Las de la derecha son el año de prueba, que no se usó para entrenar."),
     code("""fig, ax = plt.subplots(figsize=(11, 3.8))
 comparativa.drop(index="Clase mayoritaria")[["Accuracy", "Precision", "Recall", "F1"]].plot.bar(
     ax=ax, rot=0, color=[GRIS, ARENA, ROSA, CAFE], width=.8)
 ax.axhline(comparativa.loc["Clase mayoritaria", "Accuracy"], color=GRIS, ls=":", lw=1)
 ax.text(4.6, comparativa.loc["Clase mayoritaria", "Accuracy"] + .015, "accuracy de\\nla mayoritaria", fontsize=7, color=GRIS, ha="right")
 ax.set_ylim(0, 1.05); ax.set_title("Año de prueba (nov 2025 a oct 2026), hiperparámetros por omisión")
-ax.legend(ncol=4, fontsize=8, loc="lower right"); ax.set_xlabel("")
+ax.legend(ncol=4, fontsize=8, loc="upper center", bbox_to_anchor=(.5, -.1)); ax.set_xlabel("")
 plt.tight_layout(); plt.show()"""),
     code("""fig, axs = plt.subplots(1, 5, figsize=(16, 3.2))
 for a, nombre in zip(axs, list(modelos) + ["Regla simple"]):
@@ -564,7 +564,7 @@ import json, time"""),
 
     md("""## 16. Optimización de hiperparámetros
 
-Búsqueda en rejilla (`GridSearchCV`) con la misma validación temporal de 5 bloques y F2 como criterio. La rejilla de cada modelo cubre los hiperparámetros que más cambian su comportamiento. El año de prueba no participa en ninguna decisión de esta sección.
+Búsqueda en rejilla (`GridSearchCV`) con la misma validación temporal de 5 bloques y F2 como criterio. La rejilla de cada modelo cubre los hiperparámetros que más cambian su comportamiento. El año de prueba no se usa para ajustar los modelos ni para comparar las combinaciones de la rejilla. No es un periodo desconocido: ya se había consultado en la tabla preliminar (sección 14) y en E3, y de esa lectura salió la idea de probar `class_weight`.
 
 En el árbol pedimos al menos 5 días por hoja: una regla que se apoya en uno o dos días es memoria, no patrón, y Salomé necesita reglas que se puedan leer y confiar. En `class_weight="balanced"` cada día fuerte pesa más o menos 3.5 veces un día normal, que compensa el desbalance de 22% contra 78%."""),
     code("""rejillas = {
@@ -591,7 +591,7 @@ optimizacion = pd.DataFrame(filas_opt).set_index("Modelo").sort_values("F2 en CV
 optimizacion"""),
     md("""En E3 se desplegó una primera versión de este clasificador con 13 variables (4 numéricas y 9 indicadores de calendario), sin imputación ni One-Hot completo del día de la semana y el mes; ahí ganó un árbol de profundidad 2 con F2 de 0.74 en el mismo año de prueba. Esta versión amplía el preprocesamiento y la rejilla.
 
-La selección se hace aquí, con la validación cruzada, antes de mirar la prueba. El modelo con mejor F2 en validación es el que se elige; la prueba sirve para confirmar que el resultado se sostiene con datos nuevos."""),
+La selección se hace aquí, solo con la validación cruzada: se elige el modelo con mejor F2 en validación. La prueba sirve para revisar si el resultado se sostiene en un año que no se usó para entrenar."""),
     code("""elegido = optimizacion.index[0]
 print("Modelo elegido por validación cruzada:", elegido, optimizacion.loc[elegido, "mejores hiperparámetros"])"""),
 
@@ -619,8 +619,8 @@ antes_despues.round(3)"""),
 
 - SVM y árbol mejoran casi 0.10 en F2. En los dos el cambio que más pesa es `class_weight="balanced"`: al pesar más los días fuertes, el recall sube de 0.59 a 0.78 en el SVM y de 0.66 a 0.77 en el árbol. El árbol además dejó de memorizar: con profundidad 3 y al menos 5 días por hoja pasa de 199 hojas a 7.
 - Naive Bayes no cambia: su único hiperparámetro (el suavizado de varianza) casi no mueve nada con estos datos.
-- KNN empeora un poco en prueba aunque mejoró en validación. La búsqueda eligió k = 3, un vecindario muy chico que se ajusta a los bloques de validación y no se sostiene con datos nuevos. Optimizar no garantiza mejorar; por eso se confirma con un periodo que nadie vio.
-- El árbol, elegido en validación, también queda entre los dos mejores en prueba. El SVM lo pasa por un día (F2 de 0.744 contra 0.738, con 14 días fuertes perdidos contra 15). Nos quedamos con el árbol porque la decisión se tomó antes de ver la prueba, la diferencia es de un día en todo un año y el árbol se puede leer y explicar a Salomé; el SVM no."""),
+- KNN empeora un poco en prueba aunque mejoró en validación. La búsqueda eligió k = 3, un vecindario muy chico que se ajusta a los bloques de validación y no se sostiene con datos nuevos. Optimizar no garantiza mejorar; por eso se revisa con un periodo que no se usó para entrenar.
+- El árbol, elegido en validación, también queda entre los dos mejores en prueba. El SVM lo pasa por un día (F2 de 0.744 contra 0.738, con 14 días fuertes perdidos contra 15). Nos quedamos con el árbol porque la selección se hace con la validación cruzada, la diferencia es de un día en todo un año y el árbol se puede leer y explicar a Salomé; el SVM no."""),
     code("""fig, axs = plt.subplots(1, 5, figsize=(16, 3.3))
 for a, nombre in zip(axs, list(busquedas) + ["Regla simple"]):
     ConfusionMatrixDisplay(confusion_matrix(y_test, pred_fin[nombre]), display_labels=["normal", "fuerte"]).plot(
@@ -664,7 +664,7 @@ print(f"Falsos negativos: {len(fn)}. Pasteles enteros que sí se entregaron esos
 fn[["dia_semana", "mes", "tipo_fecha", "apartados_enteros", "apartados_pedidos", "media_enteros_28", "enteros"]].head(12)"""),
     md("""Los errores tienen un patrón claro:
 
-- Falsos negativos: 14 de los 15 son días que llegaron con 0 pasteles apartados dos días antes y se llenaron con pedidos de último momento; 10 de ellos terminaron con exactamente 2 pasteles, el mínimo para contar como fuerte. Con la información disponible el jueves no hay manera de distinguirlos de un sábado normal. Para reducirlos haría falta otra fuente de información, por ejemplo cuántos mensajes de "¿tienes para el sábado?" recibe antes de que se conviertan en pedido.
+- Falsos negativos: 14 de los 15 son días que llegaron con 0 pasteles apartados dos días antes y se llenaron con pedidos de último momento; 9 de ellos terminaron con exactamente 2 pasteles, el mínimo para contar como fuerte. Con la información disponible el jueves no hay manera de distinguirlos de un sábado normal. Para reducirlos haría falta otra fuente de información, por ejemplo cuántos mensajes de "¿tienes para el sábado?" recibe antes de que se conviertan en pedido.
 - Falsos positivos: todos son días que ya tenían 1 pastel apartado y se quedaron en 1. Caen sobre todo en viernes, sábado y domingo (21 de 27). Ahí el modelo prefiere avisar, y como una falsa alarma cuesta menos que un rechazo, es el error que conviene cometer.
 - Con 2 o más apartados el modelo nunca se equivoca, como es de esperar."""),
 
@@ -680,16 +680,16 @@ plt.tight_layout(); plt.savefig(FIG / "final_importancia.png", dpi=150); plt.sho
     est = modelo.named_steps["modelo"]
     print("Profundidad:", est.get_depth(), "· hojas:", est.get_n_leaves())
     nombres_t = list(modelo.named_steps["pre"].get_feature_names_out())
-    plt.figure(figsize=(14, 5.5))
+    plt.figure(figsize=(14, 6.5))
     plot_tree(est, feature_names=nombres_t, class_names=["normal", "fuerte"], filled=True, rounded=True,
-              impurity=False, proportion=True, fontsize=8)
+              impurity=False, proportion=True, fontsize=10)
     plt.title("Árbol elegido (las variables numéricas están estandarizadas)")
     plt.tight_layout(); plt.savefig(FIG / "final_arbol.png", dpi=150); plt.show()
     escala = modelo.named_steps["pre"].named_transformers_["numericas"][1]
-    print("Para leer los cortes en unidades reales: valor = corte × desviación + media")
+    print("Para leer los cortes en unidades originales: valor = corte × desviación + media")
     print(pd.DataFrame({"media": escala.mean_, "desviación": escala.scale_},
                        index=NUMERICAS + ["missingindicator_enteros_hace_7"]).round(2).to_string())"""),
-    md("""Leído en unidades reales (corte × desviación + media), el árbol dice:
+    md("""Leído en unidades originales (corte × desviación + media), el árbol dice:
 
 1. ¿Hay algo apartado para ese día (más de unos $140)? Es la primera pregunta y es casi todo el modelo: revolver `apartados_monto` hace caer el F2 en 0.46, y revolver cualquier otra variable lo mueve menos de 0.02.
 2. Si hay apartado y son 2 pasteles enteros o más, es día fuerte (sin excepción en el entrenamiento).
@@ -715,9 +715,9 @@ ax.set_title(f"Año de prueba día por día: lo que pasó y lo que avisó el mod
 plt.tight_layout(); plt.savefig(FIG / "final_predicciones.png", dpi=150); plt.show()"""),
     code("""semanal = res.resample("W-SUN").agg({"real": "sum", "predicho": "sum"})
 fig, ax = plt.subplots(figsize=(13, 3))
-ax.plot(semanal.index, semanal["real"], color=CAFE, marker="o", ms=3, label="días fuertes reales")
+ax.plot(semanal.index, semanal["real"], color=CAFE, marker="o", ms=3, label="días fuertes observados")
 ax.plot(semanal.index, semanal["predicho"], color=ROSA, marker="s", ms=3, ls="--", label="días que el modelo marcó como fuertes")
-ax.set_title("Por semana: días fuertes reales contra avisos del modelo"); ax.legend(fontsize=8); ax.set_ylabel("días")
+ax.set_title("Por semana: días fuertes observados contra avisos del modelo"); ax.legend(fontsize=8); ax.set_ylabel("días")
 plt.tight_layout(); plt.show()"""),
 
     md("## 22. Guardar resultados"),
@@ -745,7 +745,7 @@ Respuesta: sí, en buena parte. El árbol de decisión elegido detecta 49 de los
 Decisiones que Salomé puede tomar con esto:
 
 1. Regla de producción para el jueves (o dos días antes de cualquier entrega): si ya hay al menos un pastel entero apartado para ese día y no es martes, preparar una base extra de cheesecake; si ya hay dos, el día es fuerte sin duda. Seguirla habría ahorrado unos $20,000 en el año de prueba contra no anticipar nada.
-2. No hace falta un modelo complicado para operar. La regla simple ("un apartado de viernes a domingo o dos en cualquier día") rinde casi igual que el mejor modelo: la diferencia es de unos $100 al año. El valor del modelo está en haber confirmado la regla con datos, en ajustar sus bordes (un apartado para miércoles o jueves también cuenta; para martes, no) y en dar una probabilidad que el tablero del proyecto de nube ya muestra.
+2. No hace falta un modelo complicado para operar. La regla simple ("un apartado de viernes a domingo o dos en cualquier día") rinde casi igual que el mejor modelo: la diferencia es de unos $100 al año. El valor del modelo está en haber confirmado la regla con datos, en ajustar sus bordes (un apartado para miércoles o jueves también cuenta; para martes, no) y en dar una probabilidad (el tablero del proyecto de nube muestra la del árbol v1 de E3).
 3. Lo que falta para mejorar no es otro algoritmo, es otra información. 14 de los 15 días fuertes que se escaparon llegaron sin nada apartado. Dos acciones concretas: pedir a sus clientes que aparten con tres días o más (por ejemplo, con un pequeño descuento por pedido anticipado), lo que convierte días impredecibles en días con apartado; y anotar las consultas que no se cierran ("¿tienes para el sábado?"), que serían la variable que hoy no existe.
 
 Límites: el modelo se debe volver a entrenar y evaluar cada temporada, conforme entren pedidos nuevos. Los costos de $500 y $150 son aproximados. El árbol se apoya casi por completo en una variable; si Salomé cambia su forma de tomar pedidos (por ejemplo, deja de aceptar apartados), hay que reentrenar.""")

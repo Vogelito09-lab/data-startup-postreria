@@ -34,11 +34,11 @@
    "F1 en CV": 0.6412,
    "± (desv.)": 0.0666,
    "F2 en CV": 0.5699,
-   "Accuracy": 0.9088,
-   "Precision": 0.9302,
+   "Accuracy": 0.9054,
+   "Precision": 0.9091,
    "Recall": 0.625,
-   "F1": 0.7477,
-   "F2": 0.6689
+   "F1": 0.7407,
+   "F2": 0.6667
   },
   {
    "Modelo": "SVM (RBF)",
@@ -81,7 +81,7 @@
    "mejores hiperparámetros": "{'class_weight': 'balanced', 'max_depth': 3, 'min_samples_leaf': 5}",
    "F2 en CV": 0.6936,
    "±": 0.0563,
-   "segundos": 3.2
+   "segundos": 2.2
   },
   {
    "Modelo": "SVM (RBF)",
@@ -89,7 +89,7 @@
    "mejores hiperparámetros": "{'C': 0.3, 'class_weight': 'balanced', 'gamma': 0.01}",
    "F2 en CV": 0.686,
    "±": 0.0614,
-   "segundos": 3.9
+   "segundos": 2.4
   },
   {
    "Modelo": "Naive Bayes",
@@ -97,7 +97,7 @@
    "mejores hiperparámetros": "{'var_smoothing': 1e-06}",
    "F2 en CV": 0.676,
    "±": 0.059,
-   "segundos": 1.7
+   "segundos": 24.3
   },
   {
    "Modelo": "KNN",
@@ -105,7 +105,7 @@
    "mejores hiperparámetros": "{'n_neighbors': 3, 'p': 2, 'weights': 'distance'}",
    "F2 en CV": 0.6065,
    "±": 0.0638,
-   "segundos": 1.7
+   "segundos": 1.4
   }
  ],
  "final": [
