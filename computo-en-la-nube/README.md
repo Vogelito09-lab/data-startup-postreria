@@ -15,7 +15,7 @@ Esta página reúne en un solo lugar todo lo que corresponde a Cómputo en la Nu
 | E3 · Inteligencia en producción | [E3-produccion.pdf](../docs/E3-produccion.pdf) | etiqueta [`e3`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e3) |
 | Speech del proyecto | [Diapositivas](speech/DulceDato_presentacion.pdf) | esta carpeta |
 
-Cada PDF incluye sus capturas reales de AWS; las imágenes originales están en [docs/img/evidencia/](../docs/img/evidencia/).
+Cada PDF incluye sus capturas; las imágenes originales están en [docs/img/evidencia/](../docs/img/evidencia/).
 
 ## 2. Cómo funciona (arquitectura)
 
@@ -73,8 +73,8 @@ Región `us-east-2` (Ohio). Infraestructura con Terraform; servicios en contened
 | Indicador | Resultado |
 |---|---|
 | Error del pronóstico contra copiar la semana pasada | 23% menor |
-| Días fuertes avisados con dos días de anticipación | 50 de 64 |
-| Del archivo subido al tablero actualizado | menos de 1 minuto |
+| Días fuertes avisados con dos días de anticipación | 50 de 64 (árbol v1 desplegado en E3; el árbol optimizado de Análisis de Datos, con otras variables, acierta 49 de 64) |
+| Del archivo subido al tablero actualizado | menos de 2 minutos (40 s de la Lambda en frío más hasta 60 s de caché del tablero) |
 | Autoescalado en Kubernetes con 50 usuarios | de 1 a 5 réplicas |
 | Infraestructura recreada con Terraform | 44 recursos |
 | Pruebas automáticas | 43 pasan, 1 requiere PostgreSQL de prueba |

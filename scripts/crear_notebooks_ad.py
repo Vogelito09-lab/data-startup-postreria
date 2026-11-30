@@ -175,7 +175,7 @@ print("Unidades negativas:", int((num["unidades"] < 0).sum()))"""),
 | Entrega antes del pedido | Si es enero con el año viejo, sumar un año; si no, intercambiar | Son los dos errores que vimos en sus chats |
 | Unidades por encima del tope | Reconstruir con `total / precio` | Un cero de más; el total sí está bien |
 | Total que no cuadra | Recalcular `unidades × precio` | El total se tecleó mal |
-| Atípicos por IQR que sí son posibles | Conservar | Son pedidos reales, grandes pero legítimos |
+| Atípicos por IQR que sí son posibles | Conservar | Son pedidos posibles, grandes pero legítimos |
 | Renglón sin forma de reconstruir | Apartar y reportar | No se inventan datos |
 
 El módulo `limpieza.py` aplica exactamente estas reglas y reporta cuántos renglones tocó cada una."""),
@@ -732,7 +732,7 @@ plt.tight_layout(); plt.show()"""),
     "errores": res["resultado"].value_counts().to_dict(),
     "importancia": importancia["caída de F2 al revolver"].round(4).to_dict(),
 }
-Path("resultados_ad.json").write_text(json.dumps(resultados, ensure_ascii=False, indent=1, default=str))
+Path("resultados_ad.json").write_text(json.dumps(resultados, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 print("resultados_ad.json guardado")"""),
 ]
 
