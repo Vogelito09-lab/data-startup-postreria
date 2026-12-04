@@ -19,6 +19,7 @@ def cliente():
     from fastapi.testclient import TestClient
     spec = importlib.util.spec_from_file_location("api_modelos", RAIZ / "services/modelos/app.py")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["api_modelos"] = mod
     spec.loader.exec_module(mod)
     return TestClient(mod.app)
 
@@ -64,3 +65,15 @@ def test_clasificar_fuera_de_rango(cliente):
 def test_modelo_registro(cliente):
     r = cliente.get("/modelo").json()
     assert r["version"] >= 1 and "sarima" in r and "clasificador" in r
+
+
+def test_llave_y_limite_de_peticiones(cliente, monkeypatch):
+    """E4: con MODELOS_TOKEN definido se exige la llave; /salud queda abierta; pasado el límite, 429."""
+    mod = sys.modules["api_modelos"]
+    monkeypatch.setattr(mod, "TOKEN", "secreto")
+    monkeypatch.setattr(mod, "LIMITE_POR_MINUTO", 2)
+    monkeypatch.setattr(mod, "_ventanas", {})
+    assert cliente.get("/salud").status_code == 200
+    assert cliente.get("/modelo").status_code == 401
+    llave = {"X-Api-Key": "secreto"}
+    assert [cliente.get("/modelo", headers=llave).status_code for _ in range(3)] == [200, 200, 429]

@@ -1,0 +1,9 @@
+imagen,escaneo,CRITICAL,HIGH,MEDIUM,HIGH_o_CRITICAL_con_parche
+ingesta,antes,0,60,109,13
+modelos,antes,0,60,109,13
+tablero,antes,0,60,109,13
+worker-lambda,antes,0,17,17,17
+ingesta,despues,0,47,62,0
+modelos,despues,0,47,62,0
+tablero,despues,0,47,62,0
+worker-lambda,despues,0,2,13,2

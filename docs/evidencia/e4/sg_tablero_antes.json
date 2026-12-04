@@ -1,0 +1,30 @@
+[
+    {
+        "IpProtocol": "tcp",
+        "FromPort": 8000,
+        "ToPort": 8000,
+        "UserIdGroupPairs": [],
+        "IpRanges": [
+            {
+                "Description": "ingesta-solo-equipo",
+                "CidrIp": "177.224.132.118/32"
+            }
+        ],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+    },
+    {
+        "IpProtocol": "tcp",
+        "FromPort": 8501,
+        "ToPort": 8501,
+        "UserIdGroupPairs": [],
+        "IpRanges": [
+            {
+                "Description": "Tablero Streamlit",
+                "CidrIp": "0.0.0.0/0"
+            }
+        ],
+        "Ipv6Ranges": [],
+        "PrefixListIds": []
+    }
+]

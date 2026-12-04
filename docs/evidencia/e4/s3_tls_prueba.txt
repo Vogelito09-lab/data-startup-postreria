@@ -1,0 +1,7 @@
+## Prueba TLS 2026-12-04T11:21:19-06:00
+$ aws s3 ls s3://data-startup-salome-13454721 --endpoint-url http://s3.us-east-2.amazonaws.com
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:iam::688066488382:user/jarom is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::data-startup-salome-13454721" with an explicit deny in a resource-based policy
+$ aws s3 ls s3://data-startup-salome-13454721   (HTTPS)
+                           PRE clean/
+                           PRE raw/

@@ -72,3 +72,62 @@ def test_llave_obligatoria_cuando_hay_token(monkeypatch):
     monkeypatch.setattr(_mod, "_registrar", lambda contenido, n, origen: {"carga_id": "x", "estado": "recibida",
                                                                          "s3_key": "raw/x", "renglones": n, "mensaje": "ok"})
     assert c.post("/pedidos/csv", files=datos, headers={"X-Api-Key": "secreto"}).status_code == 202
+
+
+# ---- E4: reglas de negocio en la ingesta (contra envenenamiento de datos) y límite de peticiones
+def renglon(**cambios):
+    valores = dict(zip(COLUMNAS, FILA.split(",")))
+    valores.update(cambios)
+    return ",".join(str(valores[c]) for c in COLUMNAS)
+
+
+@pytest.mark.parametrize("cambio", [
+    {"cliente_id": "Juan Perez"},              # dato personal en lugar del código
+    {"fecha_entrega": "2026-13-45"},           # fecha que no existe
+    {"fecha_pedido": "1999-05-10"},            # antes de que abriera el negocio
+    {"fecha_entrega": "2031-01-01"},           # años en el futuro
+    {"unidades": "5000"},                      # imposible para una persona que hornea sola
+    {"precio_unitario": "-590"},
+    {"total": "9999999"},
+    {"precio_unitario": "abc"},
+])
+def test_rechaza_renglones_imposibles(cambio):
+    assert codigo(f"{ENC}\n{FILA}\n{renglon(**cambio)}\n".encode()) == 422
+
+
+@pytest.mark.parametrize("cambio", [
+    {"unidades": "dos"}, {"unidades": "2 pz"}, {"unidades": "-1"}, {"unidades": "10"},
+    {"fecha_pedido": "03/11/2026"}, {"precio_unitario": ""}, {"unidades": ""},
+])
+def test_deja_pasar_errores_que_el_worker_corrige(cambio):
+    assert _validar_csv(f"{ENC}\n{renglon(**cambio)}\n".encode()) == 1
+
+
+def test_muestras_e_historial_pasan_la_ingesta():
+    """Los 2,627 renglones crudos (con sus errores de captura) deben entrar completos."""
+    raiz = Path(__file__).resolve().parents[1]
+    archivos = list((raiz / "data/sample").glob("*.csv")) + list((raiz / "data/historial").glob("pedidos_salome_2020_2026.csv"))
+    for archivo in archivos:
+        assert _validar_csv(archivo.read_bytes()) > 0
+
+
+def test_json_aplica_las_mismas_reglas(monkeypatch):
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(_mod, "TOKEN", "")
+    c = TestClient(_mod.app)
+    linea = dict(zip(COLUMNAS, FILA.split(",")), unidades=5000)
+    r = c.post("/pedidos", json=[linea])
+    assert r.status_code == 422 and r.json()["detail"]["total"] == 1
+
+
+def test_limite_de_peticiones(monkeypatch):
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(_mod, "TOKEN", "secreto")
+    monkeypatch.setattr(_mod, "LIMITE_POR_MINUTO", 3)
+    monkeypatch.setattr(_mod, "_ventanas", {})
+    monkeypatch.setattr(_mod, "_registrar", lambda contenido, n, origen: {"carga_id": "x", "estado": "recibida",
+                                                                         "s3_key": "raw/x", "renglones": n, "mensaje": "ok"})
+    c = TestClient(_mod.app)
+    datos = {"archivo": ("p.csv", f"{ENC}\n{FILA}\n".encode(), "text/csv")}
+    codigos = [c.post("/pedidos/csv", files=datos, headers={"X-Api-Key": "secreto"}).status_code for _ in range(4)]
+    assert codigos == [202, 202, 202, 429]

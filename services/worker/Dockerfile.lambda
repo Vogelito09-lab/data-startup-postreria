@@ -3,7 +3,10 @@
 #   docker build --platform linux/amd64 -f services/worker/Dockerfile.lambda -t salome-worker-lambda .
 FROM public.ecr.aws/lambda/python:3.13
 COPY services/worker/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && rm requirements.txt
+# E4 (Trivy): parches del sistema y sin pip al terminar de instalar
+RUN dnf -y upgrade --releasever=latest && dnf clean all \
+ && pip install --no-cache-dir -r requirements.txt && rm requirements.txt \
+ && python -m pip uninstall -y pip
 COPY services/worker/limpieza.py services/worker/db.py services/worker/worker.py services/worker/lambda_handler.py ${LAMBDA_TASK_ROOT}/
 COPY services/worker/referencia/ ${LAMBDA_TASK_ROOT}/referencia/
 CMD ["lambda_handler.handler"]

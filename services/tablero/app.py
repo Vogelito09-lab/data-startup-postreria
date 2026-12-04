@@ -114,7 +114,8 @@ def api(ruta: str, **params):
     import urllib.parse
     import urllib.request
     url = f"{MODELOS_URL}{ruta}?{urllib.parse.urlencode(params)}"
-    with urllib.request.urlopen(url, timeout=8) as r:
+    llave = {"X-Api-Key": os.environ["MODELOS_TOKEN"]} if os.getenv("MODELOS_TOKEN") else {}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=llave), timeout=8) as r:
         return json.loads(r.read())
 
 

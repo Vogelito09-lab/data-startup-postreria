@@ -1,0 +1,148 @@
+{
+ "backtesting": [
+  {
+   "modelo": "Ingenuo estacional",
+   "MAE": 646.7458,
+   "RMSE": 955.9246,
+   "MASE": 1.0,
+   "días": 295.0,
+   "mejora del MAE contra el ingenuo": 0.0
+  },
+  {
+   "modelo": "SARIMA, ventana expansiva",
+   "MAE": 498.4315,
+   "RMSE": 682.3321,
+   "MASE": 0.7707,
+   "días": 295.0,
+   "mejora del MAE contra el ingenuo": 0.2293
+  },
+  {
+   "modelo": "SARIMA, ventana móvil de 3 años",
+   "MAE": 502.3085,
+   "RMSE": 678.9001,
+   "MASE": 0.7767,
+   "días": 295.0,
+   "mejora del MAE contra el ingenuo": 0.2233
+  }
+ ],
+ "semanas_ganadas_sarima": 41,
+ "semanas": 52,
+ "p_signos": 1.7943958064758903e-05,
+ "lstm_vs_sarima": [
+  {
+   "modelo": "Ingenuo estacional",
+   "MAE": 646.7458,
+   "RMSE": 955.9246,
+   "MASE": 1.0,
+   "días": 295.0
+  },
+  {
+   "modelo": "SARIMA, ventana expansiva",
+   "MAE": 498.4315,
+   "RMSE": 682.3321,
+   "MASE": 0.7707,
+   "días": 295.0
+  },
+  {
+   "modelo": "LSTM (28 días, 32 unidades)",
+   "MAE": 506.7969,
+   "RMSE": 705.1168,
+   "MASE": 0.7836,
+   "días": 295.0
+  }
+ ],
+ "markov_matriz": {
+  "nuevo": {
+   "nuevo": 0.0,
+   "frecuente": 0.0,
+   "en riesgo": 0.0,
+   "perdido": 0.0
+  },
+  "frecuente": {
+   "nuevo": 0.1271,
+   "frecuente": 0.2198,
+   "en riesgo": 0.1246,
+   "perdido": 0.0184
+  },
+  "en riesgo": {
+   "nuevo": 0.8729,
+   "frecuente": 0.7802,
+   "en riesgo": 0.4648,
+   "perdido": 0.0
+  },
+  "perdido": {
+   "nuevo": 0.0,
+   "frecuente": 0.0,
+   "en riesgo": 0.4106,
+   "perdido": 0.9816
+  }
+ },
+ "markov_n_pasos": [
+  {
+   "meses adelante": 1,
+   "mes": "2025-11",
+   "frecuente (pred.)": 3.0,
+   "en riesgo (pred.)": 5.8,
+   "perdido (pred.)": 91.2,
+   "frecuente (real)": 2.9,
+   "en riesgo (real)": 5.6,
+   "perdido (real)": 91.5
+  },
+  {
+   "meses adelante": 2,
+   "mes": "2025-12",
+   "frecuente (pred.)": 3.1,
+   "en riesgo (pred.)": 5.0,
+   "perdido (pred.)": 91.9,
+   "frecuente (real)": 4.1,
+   "en riesgo (real)": 4.2,
+   "perdido (real)": 91.7
+  },
+  {
+   "meses adelante": 3,
+   "mes": "2026-01",
+   "frecuente (pred.)": 3.0,
+   "en riesgo (pred.)": 4.7,
+   "perdido (pred.)": 92.3,
+   "frecuente (real)": 1.8,
+   "en riesgo (real)": 5.2,
+   "perdido (real)": 93.0
+  },
+  {
+   "meses adelante": 6,
+   "mes": "2026-04",
+   "frecuente (pred.)": 2.9,
+   "en riesgo (pred.)": 4.3,
+   "perdido (pred.)": 92.8,
+   "frecuente (real)": 1.6,
+   "en riesgo (real)": 2.9,
+   "perdido (real)": 95.4
+  },
+  {
+   "meses adelante": 9,
+   "mes": "2026-07",
+   "frecuente (pred.)": 2.9,
+   "en riesgo (pred.)": 4.2,
+   "perdido (pred.)": 92.9,
+   "frecuente (real)": 1.6,
+   "en riesgo (real)": 2.9,
+   "perdido (real)": 95.4
+  },
+  {
+   "meses adelante": 12,
+   "mes": "2026-10",
+   "frecuente (pred.)": 2.9,
+   "en riesgo (pred.)": 4.2,
+   "perdido (pred.)": 93.0,
+   "frecuente (real)": 1.5,
+   "en riesgo (real)": 1.5,
+   "perdido (real)": 97.1
+  }
+ ],
+ "markov_estacionaria": {
+  "nuevo": 0.0,
+  "frecuente": 0.0286,
+  "en riesgo": 0.0417,
+  "perdido": 0.9297
+ }
+}

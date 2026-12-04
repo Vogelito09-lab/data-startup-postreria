@@ -11,6 +11,7 @@ así el pronóstico siempre parte del último pedido registrado sin reentrenar.
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import pickle
@@ -21,7 +22,7 @@ from pathlib import Path
 from typing import Literal
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 
 import analitica as an
 import fuente
@@ -34,7 +35,25 @@ CACHE_SEGUNDOS = int(os.getenv("CACHE_SEGUNDOS", "60"))
 # CACHE_PRONOSTICO=0 lo apaga (así se midió la prueba de carga sin caché).
 CACHE_PRONOSTICO = os.getenv("CACHE_PRONOSTICO", "1") == "1"
 
-app = FastAPI(title="Salomé · API de modelos", version="3.0.0",
+TOKEN = os.getenv("MODELOS_TOKEN", "")
+LIMITE_POR_MINUTO = int(os.getenv("LIMITE_POR_MINUTO", "120"))
+_ventanas: dict[str, list[float]] = {}
+
+
+def proteger(request: Request, x_api_key: str | None = Header(default=None, description="Llave del API (obligatoria si MODELOS_TOKEN está definido)")):
+    """E4: autenticación por llave y límite de peticiones por cliente. /salud queda abierta para ECS.
+    shortcut: el conteo vive en la memoria de cada copia (límite real = LIMITE × copias); si crece, Redis o WAF."""
+    if TOKEN and not (x_api_key and hmac.compare_digest(x_api_key, TOKEN)):
+        raise HTTPException(401, "Falta la llave o no es válida (encabezado X-Api-Key).")
+    cliente = x_api_key or (request.client.host if request.client else "anonimo")
+    ahora = time.monotonic()
+    recientes = [t for t in _ventanas.get(cliente, []) if ahora - t < 60]
+    if len(recientes) >= LIMITE_POR_MINUTO:
+        raise HTTPException(429, "Demasiadas peticiones; espera un minuto.", headers={"Retry-After": "60"})
+    _ventanas[cliente] = recientes + [ahora]
+
+
+app = FastAPI(title="Salomé · API de modelos", version="4.0.0",
               description="Pronóstico SARIMA de la venta diaria y clasificador de días fuertes, servidos desde la nube.")
 
 _registro = json.loads((MODELOS_DIR / "registro.json").read_text(encoding="utf-8"))
@@ -60,12 +79,12 @@ def salud():
     return {"estado": "ok", "version_modelos": _registro["version"]}
 
 
-@app.get("/modelo")
+@app.get("/modelo", dependencies=[Depends(proteger)])
 def modelo():
     return _registro
 
 
-@app.get("/pronostico")
+@app.get("/pronostico", dependencies=[Depends(proteger)])
 def pronosticar(dias: int = Query(14, ge=1, le=30, description="Días a pronosticar (1 a 30)"),
                 serie: Literal["venta", "enteros"] = "venta"):
     df = datos()
@@ -85,7 +104,7 @@ def pronosticar(dias: int = Query(14, ge=1, le=30, description="Días a pronosti
     return respuesta
 
 
-@app.get("/clasificar")
+@app.get("/clasificar", dependencies=[Depends(proteger)])
 def clasificar(fecha: date | None = Query(None, description="Día de entrega; por omisión, dos días después del último dato")):
     df = datos()
     ultimo = df["fecha_entrega"].max().date()
