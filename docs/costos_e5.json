@@ -1,0 +1,75 @@
+{
+ "precios_usd": {
+  "fargate_vcpu_h": 0.04048,
+  "fargate_gb_h": 0.004445,
+  "alb_h": 0.0225,
+  "alb_lcu_h": 0.008,
+  "ipv4_h": 0.005,
+  "s3_gb_mes": 0.023,
+  "logs_gb": 0.5,
+  "ecr_gb_mes": 0.1,
+  "rds_gp2_gb_mes": 0.115,
+  "db.t4g.micro": 0.016,
+  "db.t4g.small": 0.032,
+  "db.t4g.medium": 0.065
+ },
+ "tipo_cambio": 18.5,
+ "region": "us-east-2",
+ "horas_mes": 730,
+ "escenarios": [
+  {
+   "clientes": 1,
+   "partes_usd": {
+    "ECS Fargate (ingesta, modelos, tablero)": 45.05,
+    "Balanceador (ALB compartido por ECS Express)": 22.27,
+    "IPv4 públicas del balanceador": 10.95,
+    "RDS PostgreSQL db.t4g.micro + 20 GB": 13.98,
+    "S3 (data lake)": 0.02,
+    "CloudWatch Logs": 0.5,
+    "ECR (imágenes)": 0.2,
+    "Lambda, SQS, Parameter Store": 0.0
+   },
+   "total_usd": 92.97,
+   "total_mxn": 1720,
+   "por_cliente_mxn": 1720,
+   "precio_mxn": 399,
+   "margen": -3.311
+  },
+  {
+   "clientes": 10,
+   "partes_usd": {
+    "ECS Fargate (ingesta, modelos, tablero)": 81.09,
+    "Balanceador (ALB compartido por ECS Express)": 22.27,
+    "IPv4 públicas del balanceador": 10.95,
+    "RDS PostgreSQL db.t4g.small + 20 GB": 25.66,
+    "S3 (data lake)": 0.11,
+    "CloudWatch Logs": 2.5,
+    "ECR (imágenes)": 0.2,
+    "Lambda, SQS, Parameter Store": 0.0
+   },
+   "total_usd": 142.78,
+   "total_mxn": 2641,
+   "por_cliente_mxn": 264,
+   "precio_mxn": 399,
+   "margen": 0.338
+  },
+  {
+   "clientes": 100,
+   "partes_usd": {
+    "ECS Fargate (ingesta, modelos, tablero)": 162.18,
+    "Balanceador (ALB compartido por ECS Express)": 33.95,
+    "IPv4 públicas del balanceador": 10.95,
+    "RDS PostgreSQL db.t4g.medium + 50 GB": 53.2,
+    "S3 (data lake)": 0.92,
+    "CloudWatch Logs": 15.0,
+    "ECR (imágenes)": 0.2,
+    "Lambda, SQS, Parameter Store": 0.0
+   },
+   "total_usd": 276.4,
+   "total_mxn": 5113,
+   "por_cliente_mxn": 51,
+   "precio_mxn": 399,
+   "margen": 0.872
+  }
+ ]
+}

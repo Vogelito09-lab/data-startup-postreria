@@ -1,6 +1,6 @@
 """Convierte docs/E*.md en PDF con portada (pandoc + Chromium de Playwright).
 
-    python scripts/docs_a_pdf.py            # los cuatro documentos
+    python scripts/docs_a_pdf.py            # todos los documentos
     python scripts/docs_a_pdf.py E2         # solo uno
 
 Las imágenes de docs/img/evidencia/ se acomodan de dos en dos. Si una captura todavía no existe,
@@ -18,12 +18,15 @@ from playwright.async_api import async_playwright
 RAIZ = Path(__file__).resolve().parents[1]
 DOCS = RAIZ / "docs"
 FECHA = "12 de noviembre de 2026"
-FECHAS = {"E2-cimientos": "13 de noviembre de 2026", "E3-produccion": "19 de noviembre de 2026"}  # fecha de la versión entregada
+FECHAS = {"E2-cimientos": "13 de noviembre de 2026", "E3-produccion": "19 de noviembre de 2026",
+          "E4-blindaje": "4 de diciembre de 2026", "E5-documento-final": "4 de diciembre de 2026"}  # fecha de la versión entregada
 DOCUMENTOS = [
     ("E0-propuesta", "E0 · Propuesta", "DulceDato Analytics para Salomé"),
     ("E1-dashboard", "E1 · Dashboard empresarial", "Salomé, postrería por pedido"),
     ("E2-cimientos", "E2 · Cimientos en la nube", "Los pedidos viajan solos"),
     ("E3-produccion", "E3 · Inteligencia en producción", "El modelo vive en la nube"),
+    ("E4-blindaje", "E4 · Blindaje", "Confianza a prueba de ataques"),
+    ("E5-documento-final", "E5 · Documento técnico final", "DulceDato, de punta a punta"),
 ]
 IMG = re.compile(r'<p><img src="(img/evidencia/[^"]+)"\s+alt="Evidencia: ([^"]*)"\s*/?></p>')
 

@@ -1,0 +1,2120 @@
+$ terraform workspace show
+prod
+$ terraform destroy -var-file=prod.tfvars -auto-approve   (2026-12-04T11:28:11-06:00)
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.ecs["ingesta"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "ecs" {
+      - arn               = "arn:aws:logs:us-east-2:688066488382:log-group:/ecs/salome-ingesta" -> null
+      - id                = "/ecs/salome-ingesta" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/salome-ingesta" -> null
+      - retention_in_days = 14 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.ecs["modelos"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "ecs" {
+      - arn               = "arn:aws:logs:us-east-2:688066488382:log-group:/ecs/salome-modelos" -> null
+      - id                = "/ecs/salome-modelos" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/salome-modelos" -> null
+      - retention_in_days = 14 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.ecs["tablero"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "ecs" {
+      - arn               = "arn:aws:logs:us-east-2:688066488382:log-group:/ecs/salome-tablero" -> null
+      - id                = "/ecs/salome-tablero" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/ecs/salome-tablero" -> null
+      - retention_in_days = 14 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.lambda will be destroyed
+  - resource "aws_cloudwatch_log_group" "lambda" {
+      - arn               = "arn:aws:logs:us-east-2:688066488382:log-group:/aws/lambda/salome-worker" -> null
+      - id                = "/aws/lambda/salome-worker" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/aws/lambda/salome-worker" -> null
+      - retention_in_days = 14 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_ecr_lifecycle_policy.imagenes["ingesta"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "imagenes" {
+      - id          = "salome-ingesta" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Conservar solo las 5 imágenes más recientes"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 5
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "688066488382" -> null
+      - repository  = "salome-ingesta" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.imagenes["modelos"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "imagenes" {
+      - id          = "salome-modelos" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Conservar solo las 5 imágenes más recientes"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 5
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "688066488382" -> null
+      - repository  = "salome-modelos" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.imagenes["tablero"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "imagenes" {
+      - id          = "salome-tablero" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Conservar solo las 5 imágenes más recientes"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 5
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "688066488382" -> null
+      - repository  = "salome-tablero" -> null
+    }
+
+  # aws_ecr_lifecycle_policy.imagenes["worker-lambda"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "imagenes" {
+      - id          = "salome-worker-lambda" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Conservar solo las 5 imágenes más recientes"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 5
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - registry_id = "688066488382" -> null
+      - repository  = "salome-worker-lambda" -> null
+    }
+
+  # aws_ecr_repository.imagenes["ingesta"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-ingesta" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-ingesta" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-ingesta" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-ingesta" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.imagenes["modelos"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-modelos" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-modelos" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-modelos" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-modelos" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.imagenes["tablero"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-tablero" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-tablero" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-tablero" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-tablero" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.imagenes["worker-lambda"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-worker-lambda" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-worker-lambda" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-worker-lambda" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-worker-lambda" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_iam_instance_profile.ec2_base will be destroyed
+  - resource "aws_iam_instance_profile" "ec2_base" {
+      - arn         = "arn:aws:iam::688066488382:instance-profile/salome-ec2-base" -> null
+      - create_date = "2026-11-13T16:58:14Z" -> null
+      - id          = "salome-ec2-base" -> null
+      - name        = "salome-ec2-base" -> null
+      - path        = "/" -> null
+      - role        = "salome-ec2-base" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id   = "AIPA2AM7VNA7IUJYT7PRW" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.ec2_base will be destroyed
+  - resource "aws_iam_role" "ec2_base" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-ec2-base" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-13T16:58:07Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-ec2-base" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-ec2-base" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7GQAICI65I" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "AsumirRolesDeServicio" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "sts:AssumeRole"
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:iam::688066488382:role/salome-ingesta",
+                              - "arn:aws:iam::688066488382:role/salome-tablero",
+                              - "arn:aws:iam::688066488382:role/salome-worker",
+                            ]
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.ecs_ejecucion will be destroyed
+  - resource "aws_iam_role" "ecs_ejecucion" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-ecs-ejecucion" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-ecs-ejecucion" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-ecs-ejecucion" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7HDYJ6F7IU" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "LeerParametrosSalome" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ssm:GetParameters"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:us-east-2:688066488382:parameter/salome/*"
+                        },
+                      - {
+                          - Action    = "kms:Decrypt"
+                          - Condition = {
+                              - StringEquals = {
+                                  - "kms:ViaService" = "ssm.us-east-2.amazonaws.com"
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.ecs_infraestructura will be destroyed
+  - resource "aws_iam_role" "ecs_infraestructura" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-ecs-infraestructura" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-ecs-infraestructura" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRoleforExpressGatewayServices",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-ecs-infraestructura" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7BBYE5AGPZ" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.lambda_worker will be destroyed
+  - resource "aws_iam_role" "lambda_worker" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-lambda-worker" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:58Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-lambda-worker" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-lambda-worker" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7PGMNI3MQX" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "worker-minimo" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                          - Sid      = "LeeRaw"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                          - Sid      = "LeeYEscribeClean"
+                        },
+                      - {
+                          - Action    = "s3:ListBucket"
+                          - Condition = {
+                              - StringLike = {
+                                  - "s3:prefix" = [
+                                      - "raw/pedidos/*",
+                                      - "clean/pedidos/*",
+                                    ]
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "arn:aws:s3:::data-startup-salome-13454721"
+                          - Sid       = "ListarSoloEsosPrefijos"
+                        },
+                      - {
+                          - Action   = [
+                              - "sqs:ReceiveMessage",
+                              - "sqs:DeleteMessage",
+                              - "sqs:ChangeMessageVisibility",
+                              - "sqs:GetQueueAttributes",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                          - Sid      = "ConsumeLaCola"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.servicio_vm["ingesta"] will be destroyed
+  - resource "aws_iam_role" "servicio_vm" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-ingesta" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::688066488382:role/salome-ec2-base"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-13T16:58:28Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-ingesta" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-ingesta" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7JUVILHYBT" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "salome-ingesta-minimo" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:PutObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                          - Sid      = "EscribeSoloEnRaw"
+                        },
+                      - {
+                          - Action   = "sqs:SendMessage"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                          - Sid      = "PublicaEnLaCola"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.servicio_vm["tablero"] will be destroyed
+  - resource "aws_iam_role" "servicio_vm" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-tablero" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::688066488382:role/salome-ec2-base"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-13T16:58:36Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-tablero" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-tablero" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7OXIDUEXEW" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "salome-tablero-minimo" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                          - Sid      = "TableroSoloLecturaClean"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.servicio_vm["worker"] will be destroyed
+  - resource "aws_iam_role" "servicio_vm" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-worker" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::688066488382:role/salome-ec2-base"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-13T16:58:32Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-worker" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-worker" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7DHTH5ABA5" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "salome-worker-minimo" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                          - Sid      = "LeeRaw"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                          - Sid      = "LeeYEscribeClean"
+                        },
+                      - {
+                          - Action    = "s3:ListBucket"
+                          - Condition = {
+                              - StringLike = {
+                                  - "s3:prefix" = [
+                                      - "raw/pedidos/*",
+                                      - "clean/pedidos/*",
+                                    ]
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "arn:aws:s3:::data-startup-salome-13454721"
+                          - Sid       = "ListarSoloEsosPrefijos"
+                        },
+                      - {
+                          - Action   = [
+                              - "sqs:ReceiveMessage",
+                              - "sqs:DeleteMessage",
+                              - "sqs:ChangeMessageVisibility",
+                              - "sqs:GetQueueAttributes",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                          - Sid      = "ConsumeLaCola"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.tarea["ingesta"] will be destroyed
+  - resource "aws_iam_role" "tarea" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-tarea-ingesta" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-tarea-ingesta" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-tarea-ingesta" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7ENY42HWB6" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "ingesta-minimo" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:PutObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                          - Sid      = "EscribeSoloEnRaw"
+                        },
+                      - {
+                          - Action   = "sqs:SendMessage"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                          - Sid      = "PublicaEnLaCola"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.tarea["modelos"] will be destroyed
+  - resource "aws_iam_role" "tarea" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-tarea-modelos" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-tarea-modelos" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-tarea-modelos" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7KLV3GM5IV" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.tarea["tablero"] will be destroyed
+  - resource "aws_iam_role" "tarea" {
+      - arn                   = "arn:aws:iam::688066488382:role/salome-tarea-tablero" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-20T04:19:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "salome-tarea-tablero" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "salome-tarea-tablero" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - unique_id             = "AROA2AM7VNA7CN6NVN3HG" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.ec2_asume will be destroyed
+  - resource "aws_iam_role_policy" "ec2_asume" {
+      - id          = "salome-ec2-base:AsumirRolesDeServicio" -> null
+      - name        = "AsumirRolesDeServicio" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "sts:AssumeRole"
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:iam::688066488382:role/salome-ingesta",
+                          - "arn:aws:iam::688066488382:role/salome-tablero",
+                          - "arn:aws:iam::688066488382:role/salome-worker",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-ec2-base" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.ecs_parametros will be destroyed
+  - resource "aws_iam_role_policy" "ecs_parametros" {
+      - id          = "salome-ecs-ejecucion:LeerParametrosSalome" -> null
+      - name        = "LeerParametrosSalome" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ssm:GetParameters"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:us-east-2:688066488382:parameter/salome/*"
+                    },
+                  - {
+                      - Action    = "kms:Decrypt"
+                      - Condition = {
+                          - StringEquals = {
+                              - "kms:ViaService" = "ssm.us-east-2.amazonaws.com"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-ecs-ejecucion" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.lambda_worker will be destroyed
+  - resource "aws_iam_role_policy" "lambda_worker" {
+      - id          = "salome-lambda-worker:worker-minimo" -> null
+      - name        = "worker-minimo" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                      - Sid      = "LeeRaw"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                      - Sid      = "LeeYEscribeClean"
+                    },
+                  - {
+                      - Action    = "s3:ListBucket"
+                      - Condition = {
+                          - StringLike = {
+                              - "s3:prefix" = [
+                                  - "raw/pedidos/*",
+                                  - "clean/pedidos/*",
+                                ]
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "arn:aws:s3:::data-startup-salome-13454721"
+                      - Sid       = "ListarSoloEsosPrefijos"
+                    },
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:DeleteMessage",
+                          - "sqs:ChangeMessageVisibility",
+                          - "sqs:GetQueueAttributes",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                      - Sid      = "ConsumeLaCola"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-lambda-worker" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.servicio_vm["ingesta"] will be destroyed
+  - resource "aws_iam_role_policy" "servicio_vm" {
+      - id          = "salome-ingesta:salome-ingesta-minimo" -> null
+      - name        = "salome-ingesta-minimo" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                      - Sid      = "EscribeSoloEnRaw"
+                    },
+                  - {
+                      - Action   = "sqs:SendMessage"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                      - Sid      = "PublicaEnLaCola"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-ingesta" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.servicio_vm["tablero"] will be destroyed
+  - resource "aws_iam_role_policy" "servicio_vm" {
+      - id          = "salome-tablero:salome-tablero-minimo" -> null
+      - name        = "salome-tablero-minimo" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                      - Sid      = "TableroSoloLecturaClean"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-tablero" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.servicio_vm["worker"] will be destroyed
+  - resource "aws_iam_role_policy" "servicio_vm" {
+      - id          = "salome-worker:salome-worker-minimo" -> null
+      - name        = "salome-worker-minimo" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                      - Sid      = "LeeRaw"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/clean/pedidos/*"
+                      - Sid      = "LeeYEscribeClean"
+                    },
+                  - {
+                      - Action    = "s3:ListBucket"
+                      - Condition = {
+                          - StringLike = {
+                              - "s3:prefix" = [
+                                  - "raw/pedidos/*",
+                                  - "clean/pedidos/*",
+                                ]
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "arn:aws:s3:::data-startup-salome-13454721"
+                      - Sid       = "ListarSoloEsosPrefijos"
+                    },
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:DeleteMessage",
+                          - "sqs:ChangeMessageVisibility",
+                          - "sqs:GetQueueAttributes",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                      - Sid      = "ConsumeLaCola"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-worker" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.tarea_ingesta will be destroyed
+  - resource "aws_iam_role_policy" "tarea_ingesta" {
+      - id          = "salome-tarea-ingesta:ingesta-minimo" -> null
+      - name        = "ingesta-minimo" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::data-startup-salome-13454721/raw/pedidos/*"
+                      - Sid      = "EscribeSoloEnRaw"
+                    },
+                  - {
+                      - Action   = "sqs:SendMessage"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos"
+                      - Sid      = "PublicaEnLaCola"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "salome-tarea-ingesta" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.ec2_ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ec2_ssm" {
+      - id         = "salome-ec2-base-arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "salome-ec2-base" -> null
+    }
+
+  # aws_iam_role_policy_attachment.ecs_ejecucion will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ecs_ejecucion" {
+      - id         = "salome-ecs-ejecucion-20261120042000288600000003" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - role       = "salome-ecs-ejecucion" -> null
+    }
+
+  # aws_iam_role_policy_attachment.ecs_infraestructura will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ecs_infraestructura" {
+      - id         = "salome-ecs-infraestructura-20261120042000183500000002" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRoleforExpressGatewayServices" -> null
+      - role       = "salome-ecs-infraestructura" -> null
+    }
+
+  # aws_iam_role_policy_attachment.lambda_vpc will be destroyed
+  - resource "aws_iam_role_policy_attachment" "lambda_vpc" {
+      - id         = "salome-lambda-worker-20261120041959939100000001" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole" -> null
+      - role       = "salome-lambda-worker" -> null
+    }
+
+  # aws_lambda_event_source_mapping.cola[0] will be destroyed
+  - resource "aws_lambda_event_source_mapping" "cola" {
+      - arn                                = "arn:aws:lambda:us-east-2:688066488382:event-source-mapping:5b9ebe6e-0974-43c5-9d01-7f9b6b7127be" -> null
+      - batch_size                         = 5 -> null
+      - bisect_batch_on_function_error     = false -> null
+      - enabled                            = true -> null
+      - event_source_arn                   = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos" -> null
+      - function_arn                       = "arn:aws:lambda:us-east-2:688066488382:function:salome-worker" -> null
+      - function_name                      = "arn:aws:lambda:us-east-2:688066488382:function:salome-worker" -> null
+      - function_response_types            = [
+          - "ReportBatchItemFailures",
+        ] -> null
+      - id                                 = "5b9ebe6e-0974-43c5-9d01-7f9b6b7127be" -> null
+      - last_modified                      = "2026-11-20T04:29:01Z" -> null
+      - maximum_batching_window_in_seconds = 5 -> null
+      - maximum_record_age_in_seconds      = 0 -> null
+      - maximum_retry_attempts             = 0 -> null
+      - parallelization_factor             = 0 -> null
+      - queues                             = [] -> null
+      - state                              = "Enabled" -> null
+      - state_transition_reason            = "USER_INITIATED" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - topics                             = [] -> null
+      - tumbling_window_in_seconds         = 0 -> null
+      - uuid                               = "5b9ebe6e-0974-43c5-9d01-7f9b6b7127be" -> null
+        # (4 unchanged attributes hidden)
+
+      - scaling_config {
+          - maximum_concurrency = 2 -> null
+        }
+    }
+
+  # aws_lambda_function.worker[0] will be destroyed
+  - resource "aws_lambda_function" "worker" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:us-east-2:688066488382:function:salome-worker" -> null
+      - code_sha256                    = "7f8a6caf791479b50277a202395f3b2fa999a9e03e00571ab3ef7f6c90870c72" -> null
+      - function_name                  = "salome-worker" -> null
+      - id                             = "salome-worker" -> null
+      - image_uri                      = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-worker-lambda:3" -> null
+      - invoke_arn                     = "arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:688066488382:function:salome-worker/invocations" -> null
+      - last_modified                  = "2026-11-20T04:25:58.290+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 1024 -> null
+      - package_type                   = "Image" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:us-east-2:688066488382:function:salome-worker:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:688066488382:function:salome-worker:$LATEST/invocations" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - role                           = "arn:aws:iam::688066488382:role/salome-lambda-worker" -> null
+      - skip_destroy                   = false -> null
+      - source_code_size               = 0 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - timeout                        = 60 -> null
+      - version                        = "$LATEST" -> null
+        # (8 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "BUCKET"       = "data-startup-salome-13454721"
+              - "DATABASE_URL" = (sensitive value)
+              - "LOG_LEVEL"    = "INFO"
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/salome-worker" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+
+      - vpc_config {
+          - ipv6_allowed_for_dual_stack = false -> null
+          - security_group_ids          = [
+              - "sg-012b8265174744352",
+            ] -> null
+          - subnet_ids                  = [
+              - "subnet-01a5388582ad350f9",
+              - "subnet-03a30f4b5c0b1b7dd",
+              - "subnet-08571426065a7d578",
+            ] -> null
+          - vpc_id                      = "vpc-09ac69a320b93561e" -> null
+        }
+    }
+
+  # aws_s3_bucket.lago will be destroyed
+  - resource "aws_s3_bucket" "lago" {
+      - arn                         = "arn:aws:s3:::data-startup-salome-13454721" -> null
+      - bucket                      = "data-startup-salome-13454721" -> null
+      - bucket_domain_name          = "data-startup-salome-13454721.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "data-startup-salome-13454721.s3.us-east-2.amazonaws.com" -> null
+      - force_destroy               = false -> null
+      - hosted_zone_id              = "Z2O1EMRO9K5GLX" -> null
+      - id                          = "data-startup-salome-13454721" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::data-startup-salome-13454721",
+                          - "arn:aws:s3:::data-startup-salome-13454721/*",
+                        ]
+                      - Sid       = "SoloTLS"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "us-east-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "001b8477a64ed39ac11e8809cd87826bb7e8f0944e3f2ed4a979d348e3bcc606" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "versiones-viejas-de-clean" -> null
+          - prefix                                 = "clean/" -> null
+          - tags                                   = {} -> null
+
+          - noncurrent_version_expiration {
+              - days = 30 -> null
+            }
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = true -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "aws:kms" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.lago will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "lago" {
+      - bucket                                 = "data-startup-salome-13454721" -> null
+      - id                                     = "data-startup-salome-13454721" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "versiones-viejas-de-clean" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - filter {
+              - prefix = "clean/" -> null
+            }
+
+          - noncurrent_version_expiration {
+              - noncurrent_days = 30 -> null
+            }
+        }
+    }
+
+  # aws_s3_bucket_policy.solo_tls will be destroyed
+  - resource "aws_s3_bucket_policy" "solo_tls" {
+      - bucket = "data-startup-salome-13454721" -> null
+      - id     = "data-startup-salome-13454721" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::data-startup-salome-13454721",
+                          - "arn:aws:s3:::data-startup-salome-13454721/*",
+                        ]
+                      - Sid       = "SoloTLS"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+    }
+
+  # aws_s3_bucket_public_access_block.lago will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "lago" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "data-startup-salome-13454721" -> null
+      - id                      = "data-startup-salome-13454721" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.lago will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "lago" {
+      - bucket                = "data-startup-salome-13454721" -> null
+      - id                    = "data-startup-salome-13454721" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - bucket_key_enabled = true -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "aws:kms" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.lago will be destroyed
+  - resource "aws_s3_bucket_versioning" "lago" {
+      - bucket                = "data-startup-salome-13454721" -> null
+      - id                    = "data-startup-salome-13454721" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - status     = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_security_group.ecs_tareas will be destroyed
+  - resource "aws_security_group" "ecs_tareas" {
+      - arn                    = "arn:aws:ec2:us-east-2:688066488382:security-group/sg-0617c9ee94ca48324" -> null
+      - description            = "Tareas de ECS Express; el balanceador lo crea ECS" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0617c9ee94ca48324" -> null
+      - ingress                = [] -> null
+      - name                   = "salome-ecs-tareas" -> null
+      - owner_id               = "688066488382" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - vpc_id                 = "vpc-09ac69a320b93561e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.lambda will be destroyed
+  - resource "aws_security_group" "lambda" {
+      - arn                    = "arn:aws:ec2:us-east-2:688066488382:security-group/sg-012b8265174744352" -> null
+      - description            = "Worker serverless: sin entrada; salida a RDS y al endpoint de S3" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida (RDS en 5432 y S3 por el endpoint)"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-012b8265174744352" -> null
+      - ingress                = [] -> null
+      - name                   = "salome-lambda-worker" -> null
+      - owner_id               = "688066488382" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - vpc_id                 = "vpc-09ac69a320b93561e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group_rule.rds_desde["ecs"] will be destroyed
+  - resource "aws_security_group_rule" "rds_desde" {
+      - description              = "PostgreSQL desde ecs" -> null
+      - from_port                = 5432 -> null
+      - id                       = "sgrule-2959902971" -> null
+      - protocol                 = "tcp" -> null
+      - security_group_id        = "sg-0b8be9ec770d1ce41" -> null
+      - security_group_rule_id   = "sgr-0014103ac794bacb6" -> null
+      - self                     = false -> null
+      - source_security_group_id = "sg-0617c9ee94ca48324" -> null
+      - to_port                  = 5432 -> null
+      - type                     = "ingress" -> null
+    }
+
+  # aws_security_group_rule.rds_desde["lambda"] will be destroyed
+  - resource "aws_security_group_rule" "rds_desde" {
+      - description              = "PostgreSQL desde lambda" -> null
+      - from_port                = 5432 -> null
+      - id                       = "sgrule-497073203" -> null
+      - protocol                 = "tcp" -> null
+      - security_group_id        = "sg-0b8be9ec770d1ce41" -> null
+      - security_group_rule_id   = "sgr-0f7c9cbe3a8bd2f18" -> null
+      - self                     = false -> null
+      - source_security_group_id = "sg-012b8265174744352" -> null
+      - to_port                  = 5432 -> null
+      - type                     = "ingress" -> null
+    }
+
+  # aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "salome-pedidos-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_allow_policy              = jsonencode(
+            {
+              - redrivePermission = "byQueue"
+              - sourceQueueArns   = [
+                  - "arn:aws:sqs:us-east-2:688066488382:salome-pedidos",
+                ]
+            }
+        ) -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - url                               = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.pedidos will be destroyed
+  - resource "aws_sqs_queue" "pedidos" {
+      - arn                               = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "salome-pedidos" -> null
+      - receive_wait_time_seconds         = 20 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-2:688066488382:salome-pedidos-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - url                               = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos" -> null
+      - visibility_timeout_seconds        = 360 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue_redrive_allow_policy.dlq will be destroyed
+  - resource "aws_sqs_queue_redrive_allow_policy" "dlq" {
+      - id                   = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq" -> null
+      - queue_url            = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq" -> null
+      - redrive_allow_policy = jsonencode(
+            {
+              - redrivePermission = "byQueue"
+              - sourceQueueArns   = [
+                  - "arn:aws:sqs:us-east-2:688066488382:salome-pedidos",
+                ]
+            }
+        ) -> null
+    }
+
+  # aws_vpc_endpoint.s3[0] will be destroyed
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-2:688066488382:vpc-endpoint/vpce-0e783ae74b9566db2" -> null
+      - cidr_blocks                = [
+          - "18.34.252.0/22",
+          - "52.219.141.0/24",
+          - "18.34.72.0/21",
+          - "52.219.96.0/20",
+          - "52.219.224.0/21",
+          - "16.15.124.0/22",
+          - "16.12.60.0/22",
+          - "3.5.104.0/21",
+          - "52.219.232.0/22",
+          - "52.219.80.0/20",
+          - "3.5.128.0/22",
+          - "52.219.142.0/23",
+          - "3.5.132.0/23",
+          - "3.5.92.0/23",
+          - "3.5.88.0/22",
+          - "3.5.100.0/22",
+          - "16.12.64.0/22",
+          - "52.219.212.0/22",
+          - "16.15.28.0/22",
+          - "52.219.176.0/22",
+          - "16.15.128.0/21",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-0e783ae74b9566db2" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "688066488382" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "*"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-7ba54012" -> null
+      - private_dns_enabled        = false -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-08ac06b15233e7c54",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-2.s3" -> null
+      - service_region             = "us-east-2" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-09ac69a320b93561e" -> null
+        # (2 unchanged attributes hidden)
+
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 50 to destroy.
+
+Changes to Outputs:
+  - bucket                  = "data-startup-salome-13454721" -> null
+  - dlq_url                 = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq" -> null
+  - ecr                     = {
+      - ingesta       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-ingesta"
+      - modelos       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-modelos"
+      - tablero       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-tablero"
+      - worker-lambda = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-worker-lambda"
+    } -> null
+  - lambda                  = "salome-worker" -> null
+  - queue_url               = "https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos" -> null
+  - rol_ecs_ejecucion       = "arn:aws:iam::688066488382:role/salome-ecs-ejecucion" -> null
+  - rol_ecs_infraestructura = "arn:aws:iam::688066488382:role/salome-ecs-infraestructura" -> null
+  - roles_tarea             = {
+      - ingesta = "arn:aws:iam::688066488382:role/salome-tarea-ingesta"
+      - modelos = "arn:aws:iam::688066488382:role/salome-tarea-modelos"
+      - tablero = "arn:aws:iam::688066488382:role/salome-tarea-tablero"
+    } -> null
+  - sg_ecs_tareas           = "sg-0617c9ee94ca48324" -> null
+  - subredes                = [
+      - "subnet-01a5388582ad350f9",
+      - "subnet-03a30f4b5c0b1b7dd",
+      - "subnet-08571426065a7d578",
+    ] -> null
+aws_s3_bucket_policy.solo_tls: Destroying... [id=data-startup-salome-13454721]
+aws_iam_role_policy.servicio_vm["tablero"]: Destroying... [id=salome-tablero:salome-tablero-minimo]
+aws_iam_role_policy.ecs_parametros: Destroying... [id=salome-ecs-ejecucion:LeerParametrosSalome]
+aws_iam_role_policy.lambda_worker: Destroying... [id=salome-lambda-worker:worker-minimo]
+aws_ecr_lifecycle_policy.imagenes["ingesta"]: Destroying... [id=salome-ingesta]
+aws_ecr_lifecycle_policy.imagenes["worker-lambda"]: Destroying... [id=salome-worker-lambda]
+aws_ecr_lifecycle_policy.imagenes["tablero"]: Destroying... [id=salome-tablero]
+aws_cloudwatch_log_group.ecs["modelos"]: Destroying... [id=/ecs/salome-modelos]
+aws_iam_role_policy.ec2_asume: Destroying... [id=salome-ec2-base:AsumirRolesDeServicio]
+aws_vpc_endpoint.s3[0]: Destroying... [id=vpce-0e783ae74b9566db2]
+aws_ecr_lifecycle_policy.imagenes["tablero"]: Destruction complete after 1s
+aws_iam_role_policy.ec2_asume: Destruction complete after 1s
+aws_iam_role_policy.lambda_worker: Destruction complete after 1s
+aws_iam_role_policy.servicio_vm["tablero"]: Destruction complete after 1s
+aws_ecr_lifecycle_policy.imagenes["ingesta"]: Destruction complete after 1s
+aws_ecr_lifecycle_policy.imagenes["worker-lambda"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.ec2_ssm: Destroying... [id=salome-ec2-base-arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_security_group_rule.rds_desde["lambda"]: Destroying... [id=sgrule-497073203]
+aws_iam_role_policy.servicio_vm["ingesta"]: Destroying... [id=salome-ingesta:salome-ingesta-minimo]
+aws_s3_bucket_server_side_encryption_configuration.lago: Destroying... [id=data-startup-salome-13454721]
+aws_iam_role_policy_attachment.ecs_infraestructura: Destroying... [id=salome-ecs-infraestructura-20261120042000183500000002]
+aws_cloudwatch_log_group.ecs["ingesta"]: Destroying... [id=/ecs/salome-ingesta]
+aws_iam_role_policy.ecs_parametros: Destruction complete after 1s
+aws_iam_role_policy_attachment.ecs_ejecucion: Destroying... [id=salome-ecs-ejecucion-20261120042000288600000003]
+aws_cloudwatch_log_group.ecs["modelos"]: Destruction complete after 1s
+aws_cloudwatch_log_group.ecs["tablero"]: Destroying... [id=/ecs/salome-tablero]
+aws_iam_role_policy.servicio_vm["ingesta"]: Destruction complete after 0s
+aws_lambda_event_source_mapping.cola[0]: Destroying... [id=5b9ebe6e-0974-43c5-9d01-7f9b6b7127be]
+aws_iam_role_policy_attachment.ec2_ssm: Destruction complete after 0s
+aws_iam_role_policy_attachment.ecs_infraestructura: Destruction complete after 0s
+aws_ecr_lifecycle_policy.imagenes["modelos"]: Destroying... [id=salome-modelos]
+aws_cloudwatch_log_group.ecs["ingesta"]: Destruction complete after 0s
+aws_iam_role_policy_attachment.ecs_ejecucion: Destruction complete after 0s
+aws_security_group_rule.rds_desde["ecs"]: Destroying... [id=sgrule-2959902971]
+aws_iam_role_policy.servicio_vm["worker"]: Destroying... [id=salome-worker:salome-worker-minimo]
+aws_s3_bucket_lifecycle_configuration.lago: Destroying... [id=data-startup-salome-13454721]
+aws_ecr_lifecycle_policy.imagenes["modelos"]: Destruction complete after 0s
+aws_sqs_queue_redrive_allow_policy.dlq: Destroying... [id=https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq]
+aws_cloudwatch_log_group.ecs["tablero"]: Destruction complete after 0s
+aws_iam_instance_profile.ec2_base: Destroying... [id=salome-ec2-base]
+aws_iam_role_policy.servicio_vm["worker"]: Destruction complete after 0s
+aws_iam_role_policy.tarea_ingesta: Destroying... [id=salome-tarea-ingesta:ingesta-minimo]
+aws_iam_role_policy.tarea_ingesta: Destruction complete after 0s
+aws_iam_role.ecs_infraestructura: Destroying... [id=salome-ecs-infraestructura]
+aws_iam_instance_profile.ec2_base: Destruction complete after 0s
+aws_iam_role.ecs_ejecucion: Destroying... [id=salome-ecs-ejecucion]
+aws_security_group_rule.rds_desde["lambda"]: Destruction complete after 0s
+aws_ecr_repository.imagenes["ingesta"]: Destroying... [id=salome-ingesta]
+aws_ecr_repository.imagenes["worker-lambda"]: Destroying... [id=salome-worker-lambda]
+aws_iam_role.ecs_infraestructura: Destruction complete after 1s
+aws_ecr_repository.imagenes["tablero"]: Destroying... [id=salome-tablero]
+aws_ecr_repository.imagenes["modelos"]: Destroying... [id=salome-modelos]
+aws_ecr_repository.imagenes["worker-lambda"]: Destruction complete after 1s
+aws_iam_role.servicio_vm["ingesta"]: Destroying... [id=salome-ingesta]
+aws_s3_bucket_policy.solo_tls: Destruction complete after 2s
+aws_iam_role.servicio_vm["tablero"]: Destroying... [id=salome-tablero]
+aws_iam_role.ecs_ejecucion: Destruction complete after 1s
+aws_iam_role.servicio_vm["worker"]: Destroying... [id=salome-worker]
+aws_iam_role.tarea["ingesta"]: Destroying... [id=salome-tarea-ingesta]
+aws_s3_bucket_server_side_encryption_configuration.lago: Destruction complete after 1s
+aws_iam_role.tarea["modelos"]: Destroying... [id=salome-tarea-modelos]
+aws_security_group_rule.rds_desde["ecs"]: Destruction complete after 1s
+aws_iam_role.tarea["tablero"]: Destroying... [id=salome-tarea-tablero]
+aws_iam_role.servicio_vm["tablero"]: Destruction complete after 0s
+aws_iam_role.servicio_vm["ingesta"]: Destruction complete after 0s
+aws_s3_bucket_public_access_block.lago: Destroying... [id=data-startup-salome-13454721]
+aws_security_group.ecs_tareas: Destroying... [id=sg-0617c9ee94ca48324]
+aws_iam_role.tarea["modelos"]: Destruction complete after 0s
+aws_iam_role.servicio_vm["worker"]: Destruction complete after 0s
+aws_iam_role.ec2_base: Destroying... [id=salome-ec2-base]
+aws_iam_role.tarea["ingesta"]: Destruction complete after 0s
+aws_iam_role.tarea["tablero"]: Destruction complete after 0s
+aws_s3_bucket_public_access_block.lago: Destruction complete after 0s
+aws_security_group.ecs_tareas: Destruction complete after 1s
+aws_iam_role.ec2_base: Destruction complete after 1s
+aws_s3_bucket_lifecycle_configuration.lago: Destruction complete after 3s
+aws_s3_bucket_versioning.lago: Destroying... [id=data-startup-salome-13454721]
+aws_s3_bucket_versioning.lago: Destruction complete after 0s
+aws_vpc_endpoint.s3[0]: Destruction complete after 6s
+aws_lambda_event_source_mapping.cola[0]: Destruction complete after 8s
+aws_lambda_function.worker[0]: Destroying... [id=salome-worker]
+aws_lambda_function.worker[0]: Destruction complete after 1s
+aws_iam_role_policy_attachment.lambda_vpc: Destroying... [id=salome-lambda-worker-20261120041959939100000001]
+aws_security_group.lambda: Destroying... [id=sg-012b8265174744352]
+aws_s3_bucket.lago: Destroying... [id=data-startup-salome-13454721]
+aws_cloudwatch_log_group.lambda: Destroying... [id=/aws/lambda/salome-worker]
+aws_cloudwatch_log_group.lambda: Destruction complete after 0s
+aws_iam_role_policy_attachment.lambda_vpc: Destruction complete after 0s
+aws_iam_role.lambda_worker: Destroying... [id=salome-lambda-worker]
+aws_s3_bucket.lago: Destruction complete after 0s
+aws_iam_role.lambda_worker: Destruction complete after 0s
+aws_sqs_queue_redrive_allow_policy.dlq: Still destroying... [id=https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq, 00m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 00m10s elapsed]
+aws_sqs_queue_redrive_allow_policy.dlq: Still destroying... [id=https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq, 00m20s elapsed]
+aws_sqs_queue_redrive_allow_policy.dlq: Destruction complete after 26s
+aws_sqs_queue.pedidos: Destroying... [id=https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 00m20s elapsed]
+aws_sqs_queue.pedidos: Destruction complete after 3s
+aws_sqs_queue.dlq: Destroying... [id=https://sqs.us-east-2.amazonaws.com/688066488382/salome-pedidos-dlq]
+aws_sqs_queue.dlq: Destruction complete after 3s
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 00m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 00m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 00m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 01m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 02m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 03m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 04m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 05m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 06m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 07m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 08m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 09m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 10m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 11m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 12m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 13m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 14m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 15m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 16m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 17m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 18m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 19m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 20m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 21m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 22m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 23m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 24m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 25m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 26m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 27m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 28m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 29m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 30m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m20s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m30s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m40s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 31m50s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 32m00s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 32m10s elapsed]
+aws_security_group.lambda: Still destroying... [id=sg-012b8265174744352, 76m53s elapsed]
+
+Error: ECR Repository (salome-tablero) not empty, consider using force_delete: operation error ECR: DeleteRepository, https response error StatusCode: 400, RequestID: fe8abf6c-39fe-4637-807a-7aeea11f2f6b, RepositoryNotEmptyException: The repository with name 'salome-tablero' in registry with id '688066488382' cannot be deleted because it still contains images
+
+
+Error: ECR Repository (salome-ingesta) not empty, consider using force_delete: operation error ECR: DeleteRepository, https response error StatusCode: 400, RequestID: 7e517073-80be-4e49-a180-eae96e59d211, RepositoryNotEmptyException: The repository with name 'salome-ingesta' in registry with id '688066488382' cannot be deleted because it still contains images
+
+
+Error: deleting ENIs using Security Group (sg-012b8265174744352): 3 errors occurred:
+	* waiting for Lambda ENI (eni-0df76753ce0770455) to become available for detachment: timeout while waiting for state to become 'available' (timeout: 45m0s): operation error EC2: DescribeNetworkInterfaces, https response error StatusCode: 0, RequestID: , request send failed, Post "https://ec2.us-east-2.amazonaws.com/": dial tcp: lookup ec2.us-east-2.amazonaws.com: no such host
+	* waiting for Lambda ENI (eni-05d3cf2cd7c44b266) to become available for detachment: timeout while waiting for state to become 'available' (timeout: 45m0s): operation error EC2: DescribeNetworkInterfaces, https response error StatusCode: 0, RequestID: , request send failed, Post "https://ec2.us-east-2.amazonaws.com/": dial tcp: lookup ec2.us-east-2.amazonaws.com: no such host
+	* waiting for Lambda ENI (eni-079bbd81fc344037b) to become available for detachment: timeout while waiting for state to become 'available' (timeout: 45m0s): operation error EC2: DescribeNetworkInterfaces, https response error StatusCode: 0, RequestID: , request send failed, Post "https://ec2.us-east-2.amazonaws.com/": dial tcp: lookup ec2.us-east-2.amazonaws.com: no such host
+
+
+
+
+Error: ECR Repository (salome-modelos) not empty, consider using force_delete: operation error ECR: DeleteRepository, https response error StatusCode: 400, RequestID: e9f08ac9-bf4f-48b2-b6ee-151cfb0d3b77, RepositoryNotEmptyException: The repository with name 'salome-modelos' in registry with id '688066488382' cannot be deleted because it still contains images
+
+
+## Segunda pasada, después de vaciar ECR y de que AWS liberara las interfaces de red de la Lambda
+$ terraform destroy -var-file=prod.tfvars -auto-approve   (2026-12-04T12:46:37-06:00)
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_ecr_repository.imagenes["ingesta"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-ingesta" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-ingesta" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-ingesta" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-ingesta" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.imagenes["modelos"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-modelos" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-modelos" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-modelos" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-modelos" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.imagenes["tablero"] will be destroyed
+  - resource "aws_ecr_repository" "imagenes" {
+      - arn                  = "arn:aws:ecr:us-east-2:688066488382:repository/salome-tablero" -> null
+      - force_delete         = false -> null
+      - id                   = "salome-tablero" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "salome-tablero" -> null
+      - registry_id          = "688066488382" -> null
+      - repository_url       = "688066488382.dkr.ecr.us-east-2.amazonaws.com/salome-tablero" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_security_group.lambda will be destroyed
+  - resource "aws_security_group" "lambda" {
+      - arn                    = "arn:aws:ec2:us-east-2:688066488382:security-group/sg-012b8265174744352" -> null
+      - description            = "Worker serverless: sin entrada; salida a RDS y al endpoint de S3" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Salida (RDS en 5432 y S3 por el endpoint)"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-012b8265174744352" -> null
+      - ingress                = [] -> null
+      - name                   = "salome-lambda-worker" -> null
+      - owner_id               = "688066488382" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "entorno"    = "prod"
+          - "gestionado" = "terraform"
+          - "proyecto"   = "data-startup-salome"
+        } -> null
+      - vpc_id                 = "vpc-09ac69a320b93561e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - lambda   = "salome-worker" -> null
+  - subredes = [
+      - "subnet-01a5388582ad350f9",
+      - "subnet-03a30f4b5c0b1b7dd",
+      - "subnet-08571426065a7d578",
+    ] -> null
+aws_ecr_repository.imagenes["modelos"]: Destroying... [id=salome-modelos]
+aws_ecr_repository.imagenes["ingesta"]: Destroying... [id=salome-ingesta]
+aws_ecr_repository.imagenes["tablero"]: Destroying... [id=salome-tablero]
+aws_security_group.lambda: Destroying... [id=sg-012b8265174744352]
+aws_ecr_repository.imagenes["modelos"]: Destruction complete after 0s
+aws_ecr_repository.imagenes["tablero"]: Destruction complete after 0s
+aws_ecr_repository.imagenes["ingesta"]: Destruction complete after 0s
+aws_security_group.lambda: Destruction complete after 1s
+
+Destroy complete! Resources: 4 destroyed.
+$ terraform state list | wc -l
+0

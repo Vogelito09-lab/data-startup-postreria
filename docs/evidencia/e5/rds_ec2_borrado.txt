@@ -1,0 +1,30 @@
+$ aws rds delete-db-instance --db-instance-identifier salome-db --skip-final-snapshot --delete-automated-backups   (2026-12-04T11:38:18-06:00)
+salome-db	deleting
+$ aws ec2 terminate-instances --instance-ids i-0b528b673afe5e772
+i-0b528b673afe5e772	stopped	terminated
+$ aws ssm delete-parameters --names <parámetros bajo /salome>
+/salome/ingesta/DATABASE_URL	/salome/ingesta/TOKEN	/salome/modelos/DATABASE_URL	/salome/tablero/DATABASE_URL
+$ aws ec2 delete-security-group (tablero-salome-sg y salome-rds)
+
+aws: [ERROR]: An error occurred (DependencyViolation) when calling the DeleteSecurityGroup operation: resource sg-08137fcb9d1ae3c1f has a dependent object
+sg-0b8be9ec770d1ce41	True
+
+## Inventario final 2026-12-04T12:47:07-06:00
+RDS:
+EC2 no terminadas:
+Volúmenes EBS:
+Buckets:
+Lambda:
+Colas SQS:
+None
+ECR:
+Balanceadores:
+Servicios ECS:
+IP elásticas:
+Snapshots RDS:
+Grupos de seguridad:
+tablero-salome-sg	default
+$ aws ec2 delete-security-group --group-id sg-08137fcb9d1ae3c1f   (reintento, ya sin salome-rds que lo referenciaba)
+sg-08137fcb9d1ae3c1f	True
+Grupos de seguridad:
+default

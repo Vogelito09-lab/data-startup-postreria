@@ -9,13 +9,13 @@ Equipo: Jarom Cortes Pérez (Cloud Lead) · Carlos Antonio Vogel Romero (Data Le
 | Materia | Dónde está | Entregas |
 |---|---|---|
 | **Análisis de Datos** (IAD-2403, Prof. Armando Gallardo Heredia) | Carpeta [`analisis-de-datos/`](analisis-de-datos/) (lo único de esta materia; el resto del repositorio es de Cómputo en la Nube) | Avance 1: [`Avance1_EDA_Salome.ipynb`](analisis-de-datos/Avance1_EDA_Salome.ipynb) · Avance 2: [`Avance2_Modelos_Salome.ipynb`](analisis-de-datos/Avance2_Modelos_Salome.ipynb) · Final: [`Final_Salome_Modelado_Predictivo.ipynb`](analisis-de-datos/Final_Salome_Modelado_Predictivo.ipynb) y [`Reporte_ejecutivo_Salome.pdf`](analisis-de-datos/Reporte_ejecutivo_Salome.pdf) |
-| **Cómputo en la Nube** (IAD-2408, proyecto DATA STARTUP) | **Empiece por la guía de revisión: [`computo-en-la-nube/`](computo-en-la-nube/)**, con enlaces a cada requisito, evidencia y resultado. El código está en `services/`, la infraestructura en `infra/` y `k8s/`, y los documentos en `docs/` | Diapositivas del speech: [`computo-en-la-nube/speech/`](computo-en-la-nube/speech/DulceDato_presentacion.pdf) · E0 [`docs/E0-propuesta.pdf`](docs/E0-propuesta.pdf) · E1 [`docs/E1-dashboard.pdf`](docs/E1-dashboard.pdf) · E2 [`docs/E2-cimientos.pdf`](docs/E2-cimientos.pdf) · E3 [`docs/E3-produccion.pdf`](docs/E3-produccion.pdf). Cada entrega tiene su etiqueta (`e0`, `e1`, `e2`, ...) |
+| **Cómputo en la Nube** (IAD-2408, proyecto DATA STARTUP) | **Empiece por la guía de revisión: [`computo-en-la-nube/`](computo-en-la-nube/)**, con enlaces a cada requisito, evidencia y resultado. El código está en `services/`, la infraestructura en `infra/` y `k8s/`, y los documentos en `docs/` | Diapositivas del speech: [`computo-en-la-nube/speech/`](computo-en-la-nube/speech/DulceDato_presentacion.pdf) · E0 [`docs/E0-propuesta.pdf`](docs/E0-propuesta.pdf) · E1 [`docs/E1-dashboard.pdf`](docs/E1-dashboard.pdf) · E2 [`docs/E2-cimientos.pdf`](docs/E2-cimientos.pdf) · E3 [`docs/E3-produccion.pdf`](docs/E3-produccion.pdf) · E4 [`docs/E4-blindaje.pdf`](docs/E4-blindaje.pdf) · E5 [`docs/E5-documento-final.pdf`](docs/E5-documento-final.pdf). Cada entrega tiene su etiqueta (`e0`, `e1`, `e2`, ...) |
 
 Los notebooks de `notebooks/` son la parte analítica de los entregables E1 a E3 de Cómputo en la Nube, no los avances de Análisis de Datos.
 
 | Servicio (E3) | Dónde |
 |---|---|
-| Tablero | `https://sa-e7534c88ee9e4a2abb60db3aa642242d.ecs.us-east-2.on.aws` (ECS Express Mode; se apaga entre revisiones) |
+| Tablero | `https://sa-e7534c88ee9e4a2abb60db3aa642242d.ecs.us-east-2.on.aws` (ECS Express Mode; toda la infraestructura se borró el 4 de diciembre de 2026 al cerrar el proyecto) |
 | API de modelos | `https://sa-4a340ffb9b624e52980333ab674441b5.ecs.us-east-2.on.aws/docs` |
 | API de ingesta | `https://sa-0df9f449806a48c7a39cbc08ef01363c.ecs.us-east-2.on.aws/docs` (pide `X-Api-Key`) |
 

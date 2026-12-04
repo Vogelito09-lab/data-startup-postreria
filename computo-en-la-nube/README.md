@@ -13,6 +13,8 @@ Esta página reúne en un solo lugar todo lo que corresponde a Cómputo en la Nu
 | E1 · Dashboard empresarial | [E1-dashboard.pdf](../docs/E1-dashboard.pdf) | etiqueta [`e1`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e1) |
 | E2 · Cimientos en la nube | [E2-cimientos.pdf](../docs/E2-cimientos.pdf) | etiqueta [`e2`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e2) |
 | E3 · Inteligencia en producción | [E3-produccion.pdf](../docs/E3-produccion.pdf) | etiqueta [`e3`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e3) |
+| E4 · Blindaje | [E4-blindaje.pdf](../docs/E4-blindaje.pdf) | etiqueta [`e4`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e4) |
+| E5 · Documento técnico final | [E5-documento-final.pdf](../docs/E5-documento-final.pdf) · [guion del pitch y del video](../docs/E5-pitch-y-video.md) | etiqueta [`e5`](https://github.com/Vogelito09-lab/data-startup-postreria/tree/e5) |
 | Speech del proyecto | [Diapositivas](speech/DulceDato_presentacion.pdf) | esta carpeta |
 
 Cada PDF incluye sus capturas; las imágenes originales están en [docs/img/evidencia/](../docs/img/evidencia/).
@@ -68,6 +70,26 @@ Región `us-east-2` (Ohio). Infraestructura con Terraform; servicios en contened
 | Cómputo para entrenar y modelos versionados | [scripts/entrenar_e3.py](../scripts/entrenar_e3.py) · [models/registro.json](../models/registro.json) |
 | API de modelos | [services/modelos/app.py](../services/modelos/app.py) · [openapi-modelos.json](../docs/openapi-modelos.json) |
 
+### E4 · Blindaje (temas 4.1 a 4.4)
+
+| Requisito | Dónde verlo |
+|---|---|
+| Responsabilidad compartida, red y cortafuegos | [E4, secciones 1 y 2](../docs/E4-blindaje.pdf) |
+| Cifrado con KMS, solo TLS y secretos | [infra/terraform/s3.tf](../infra/terraform/s3.tf) · [prueba de TLS](../docs/evidencia/e4/s3_tls_prueba.txt) · captura `e4_s3_kms.jpg` |
+| Protección del API (llave y límite de peticiones) | [services/modelos/app.py](../services/modelos/app.py) · [services/ingesta/app.py](../services/ingesta/app.py) · [pruebas](../tests/) |
+| Auditoría: 8 hallazgos con antes y después | [E4, sección 5](../docs/E4-blindaje.pdf) · [docs/evidencia/e4/](../docs/evidencia/e4/) · captura `e4_cloudtrail.jpg` |
+| Matriz de riesgos (11 riesgos, incluidos los de IA) | [E4, sección 6](../docs/E4-blindaje.pdf) · [figura](../docs/img/e4_riesgos.png) |
+| Backtesting, LSTM, Markov y validación de la ingesta | [notebooks/E4_validacion_lstm_markov.ipynb](../notebooks/E4_validacion_lstm_markov.ipynb) |
+
+### E5 · Demo Day
+
+| Requisito | Dónde verlo |
+|---|---|
+| Costos para 1, 10 y 100 negocios, precio y margen | [E5, sección 6](../docs/E5-documento-final.pdf) · [scripts/costos_e5.py](../scripts/costos_e5.py) · [docs/costos_e5.json](../docs/costos_e5.json) |
+| Documento técnico final | [docs/E5-documento-final.pdf](../docs/E5-documento-final.pdf) |
+| Pitch y video | [docs/E5-pitch-y-video.md](../docs/E5-pitch-y-video.md) |
+| Apagado responsable (`terraform destroy`) | [docs/evidencia/e5/](../docs/evidencia/e5/) |
+
 ## 4. Resultados
 
 | Indicador | Resultado |
@@ -77,7 +99,10 @@ Región `us-east-2` (Ohio). Infraestructura con Terraform; servicios en contened
 | Del archivo subido al tablero actualizado | menos de 2 minutos (40 s de la Lambda en frío más hasta 60 s de caché del tablero) |
 | Autoescalado en Kubernetes con 50 usuarios | de 1 a 5 réplicas |
 | Infraestructura recreada con Terraform | 44 recursos |
-| Pruebas automáticas | 43 pasan, 1 requiere PostgreSQL de prueba |
+| Backtesting de 52 semanas contra el modelo ingenuo | SARIMA gana 41; la LSTM no lo mejora |
+| Hallazgos de seguridad corregidos | 8 |
+| Costo por negocio con 100 clientes | $51 al mes (precio propuesto $399) |
+| Pruebas automáticas | 62 pasan, 1 requiere PostgreSQL de prueba |
 
 ## 5. Cómo correrlo
 
@@ -88,4 +113,4 @@ docker compose up --build           # todo el sistema en local: tablero en local
 bash k8s/levantar_kind.sh           # Kubernetes local con autoescalado
 ```
 
-Para desplegar en AWS, el paso a paso está en el [README principal](../README.md#desplegar-en-aws-e3). Entre revisiones los servicios de ECS, la EC2 y la base de datos se apagan para no generar costos.
+Para desplegar en AWS, el paso a paso está en el [README principal](../README.md#desplegar-en-aws-e3). El 4 de diciembre de 2026 se borró toda la infraestructura de AWS (apagado responsable de E5); se vuelve a crear con esos pasos.
