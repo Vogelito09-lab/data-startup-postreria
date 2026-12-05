@@ -102,6 +102,12 @@ Precios por unidad de la AWS Price List API, la misma fuente que usa la calculad
 
 Supuestos de carga: con 1 negocio, una tarea por servicio; con 10, dos tareas de modelos y de tablero y RDS small; con 100, cuatro tareas de modelos y de tablero, dos de ingesta, RDS medium y más bitácoras. Un negocio como Salomé sube alrededor de 1 MB al mes, así que S3, SQS y Lambda casi no pesan; el costo es casi todo fijo (balanceador, tareas encendidas, base de datos).
 
+Verificación con la calculadora oficial (calculator.aws, 4 de diciembre de 2026): el escenario de 1 negocio, capturado servicio por servicio con la misma configuración, da **92.95 USD al mes** (Fargate 9.01 + 36.04, RDS 13.98, balanceador 22.27, IPv4 10.95, ECR 0.20, CloudWatch 0.50). El script da 92.97; los 2 centavos de diferencia son S3, que no se agregó en la calculadora. Como cada línea coincide al centavo, los escenarios de 10 y 100 negocios usan los mismos precios.
+
+![Evidencia: Calculadora oficial de AWS con el total mensual del escenario de 1 negocio](img/evidencia/e5_calculadora_total.jpg)
+
+![Evidencia: Calculadora oficial de AWS con el costo de cada servicio](img/evidencia/e5_calculadora_servicios.jpg)
+
 Precio: $399 al mes es menos de lo que Salomé pierde con un solo sábado fuerte sin preparar (dos o tres pedidos rechazados). Con la arquitectura de un negocio el punto de equilibrio está en 5 clientes (5 × $399 = $1,995 contra $1,720). Con 10 clientes el margen es de 34% y con 100 de 87%, porque el balanceador y la base se reparten.
 
 Cómo bajarlo si se necesita: Fargate Spot para el tablero (hasta 70% menos), apagar las tareas fuera del horario del negocio, o un plan de pago anual.
